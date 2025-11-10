@@ -1,0 +1,66 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>_2._Image_Loading</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="resources\Fig1.15%28a%29.bmp" />
+    <None Remove="resources\Fig1.15%28b%29.BMP" />
+    <None Remove="resources\Fig10.15%28a%29.BMP" />
+    <None Remove="resources\Fig10.29%28a%29.bmp" />
+    <None Remove="resources\Fig2.19%28a%29.BMP" />
+    <None Remove="resources\Fig2.22%28a%29.BMP" />
+    <None Remove="resources\Fig3.15%28a%291top.bmp" />
+    <None Remove="resources\Fig3.15%28a%292.bmp" />
+    <None Remove="resources\Fig3.15%28a%293.bmp" />
+    <None Remove="resources\Fig3.15%28a%294.bmp" />
+    <None Remove="resources\Fig3.27%28a%29.BMP" />
+    <None Remove="resources\Fig3.35%28a%29.bmp" />
+    <None Remove="resources\Fig3.37%28a%29.bmp" />
+    <None Remove="resources\Fig3.45%28a%29.bmp" />
+    <None Remove="resources\Fig4.19%28a%29.bmp" />
+    <None Remove="resources\Fig4.20%28a%29.BMP" />
+    <None Remove="resources\Fig4.28%28a%29.BMP" />
+    <None Remove="resources\Fig5.04%28i%29.bmp" />
+    <None Remove="resources\Fig5.08%28a%29.bmp" />
+    <None Remove="resources\Fig5.08%28b%29.bmp" />
+    <None Remove="resources\Fig5.10%28a%29.bmp" />
+    <None Remove="resources\Fig9.11%28a%29.bmp" />
+    <None Remove="resources\Fig9.14%28a%29.bmp" />
+    <None Remove="resources\Fig9.16%28a%29.bmp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="resources\Fig1.15(a).bmp" />
+    <Resource Include="resources\Fig1.15(b).BMP" />
+    <Resource Include="resources\Fig10.15(a).BMP" />
+    <Resource Include="resources\Fig10.29(a).bmp" />
+    <Resource Include="resources\Fig2.19(a).BMP" />
+    <Resource Include="resources\Fig2.22(a).BMP" />
+    <Resource Include="resources\Fig3.15(a)1top.bmp" />
+    <Resource Include="resources\Fig3.15(a)2.bmp" />
+    <Resource Include="resources\Fig3.15(a)3.bmp" />
+    <Resource Include="resources\Fig3.15(a)4.bmp" />
+    <Resource Include="resources\Fig3.27(a).BMP" />
+    <Resource Include="resources\Fig3.35(a).bmp" />
+    <Resource Include="resources\Fig3.37(a).bmp" />
+    <Resource Include="resources\Fig3.45(a).bmp" />
+    <Resource Include="resources\Fig4.19(a).bmp" />
+    <Resource Include="resources\Fig4.20(a).BMP" />
+    <Resource Include="resources\Fig4.28(a).BMP" />
+    <Resource Include="resources\Fig5.04(i).bmp" />
+    <Resource Include="resources\Fig5.08(a).bmp" />
+    <Resource Include="resources\Fig5.08(b).bmp" />
+    <Resource Include="resources\Fig5.10(a).bmp" />
+    <Resource Include="resources\Fig9.11(a).bmp" />
+    <Resource Include="resources\Fig9.14(a).bmp" />
+    <Resource Include="resources\Fig9.16(a).bmp" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,73 @@
+﻿<Window x:Class="_2._Image_Loading.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_2._Image_Loading"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="120"/>
+        </Grid.RowDefinitions>
+
+        <Image Name="display" Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Margin="10"/>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1">
+            <StackPanel Name="table" Orientation="Vertical" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Grid.Column="1" Name="infoTable" Orientation="Vertical" Margin="5">
+            <TextBlock FontWeight="Bold" Text="File Information"/>
+            <TextBlock Name="fileNameText" Text="File: "/>
+            <TextBlock Name="imageSizeText" Text="Size: "/>
+            <TextBlock Name="extensionText" Text="Extension: "/>
+            <TextBlock Name="colorDepthText" Text="Color Depth: "/>
+            <TextBlock Name="compressionText" Text="Compression: "/>
+            <TextBlock Name="dpiText" Text="dot/inch: "/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Name="search" Orientation="Horizontal">
+            <Menu  Width="75" Panel.ZIndex="5">
+                <MenuItem Name="searchMenuButton" Header="Search by...">
+                    <MenuItem Header="Name" Click="ChangeSearchCriteria"/>
+                    <MenuItem Header="Size" Click="ChangeSearchCriteria"/>
+                    <MenuItem Header="Extension" Click="ChangeSearchCriteria"/>
+                    <MenuItem Header="Color Depth" Click="ChangeSearchCriteria"/>
+                </MenuItem>
+            </Menu>
+            <TextBox Name="searchTextBox" Width="100"></TextBox>
+            <Button Width="20" Click="Search"></Button>
+        </StackPanel>
+
+        
+        
+        <Rectangle Grid.Row="0" Grid.Column="0" Panel.ZIndex="-1" Grid.RowSpan="3">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="1, 0" EndPoint="0, 1" >
+                    <GradientStop Color="Azure" Offset="0" />
+                    <GradientStop Color="BlanchedAlmond" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Grid.Row="0" Grid.Column="1" Panel.ZIndex="-1" Grid.RowSpan="3">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="1, 0" EndPoint="0, 1" >
+                    <GradientStop Color="Azure" Offset="0" />
+                    <GradientStop Color="BlanchedAlmond" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Grid.Row="2" Grid.Column="1" Panel.ZIndex="-1">
+            <Rectangle.Fill>
+                <SolidColorBrush Color="DarkGray" />
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</Window>
