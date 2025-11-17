@@ -170,9 +170,43 @@ public partial class MainWindow : Window
         colorDepthText.Text = $"Color Depth: {bitsPerPixel} bits per pixel";
 
         string compressionInfo = GetCompressionInfo(System.IO.Path.GetExtension(filePath).ToLower());
-        compressionText.Text = $"Compression: {compressionInfo}";
 
-        dpiText.Text = $"dots/inch: {Math.Round(bitmap.DpiX)} x {Math.Round(bitmap.DpiY)}";
+        string extension = System.IO.Path.GetExtension(filePath).ToLower();
+        string[] compressibleFormats = { ".jpg", ".jpeg", ".tiff", ".tif", ".webp" };
+
+        if (compressibleFormats.Contains(extension))
+        {
+            long fileSize = 0;
+            if (archive != null)
+            {
+                // zip entries are doubly compressed
+                ZipArchiveEntry? entry = archive.Entries.FirstOrDefault(en => en.FullName == filePath || en.Name == System.IO.Path.GetFileName(filePath));
+                if (entry != null)
+                {
+                    using (Stream stream = entry.Open())
+                    using (MemoryStream memoryStream = new MemoryStream())
+                    {
+                        stream.CopyTo(memoryStream);
+                        fileSize = memoryStream.Length; // actual un-zipped size
+                    }
+                }
+            }
+            else
+            {
+                FileInfo fileInfo = new FileInfo(filePath);
+                fileSize = fileInfo.Length;
+            }
+
+            if (fileSize > 0)
+            {
+                long uncompressedSize = bitmap.PixelWidth * bitmap.PixelHeight * (bitsPerPixel / 8);
+                double compressionRatio = (double)uncompressedSize / fileSize;
+                compressionInfo += $" ({compressionRatio:F1}:1)";
+            }
+        }
+
+        compressionText.Text = $"Compression: {compressionInfo}";
+        dpiText.Text = $"DPI: {Math.Round(bitmap.DpiX)} x {Math.Round(bitmap.DpiY)}";
     }
 
     private string GetCompressionInfo(string extension)
