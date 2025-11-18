@@ -213,12 +213,12 @@ public partial class MainWindow : Window
     {
         return extension switch
         {
-            ".jpg" or ".jpeg" => "JPEG Compression (about 10:1)",
+            ".jpg" or ".jpeg" => "JPEG Compression ",
             ".png" => "PNG (none)",
             ".gif" => "GIF (none)",
-            ".tiff" or ".tif" => "TIF(F) (LZW, ZIP or none)",
+            ".tiff" or ".tif" => "TIF(F) ",
             ".bmp" => "BMP (none)",
-            ".webp" => "WEBP (none or \"lossy\")",
+            ".webp" => "WEBP ",
             _ => "how?"
         };
     }
